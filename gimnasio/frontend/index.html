@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bastión MMA | Gimnasio de artes marciales mixtas</title>
+  <meta name="description" content="Gimnasio de MMA, Muay Thai, BJJ y preparación física para principiantes y competidores. Agenda tu clase de prueba gratis.">
+  <meta name="theme-color" content="#0f0f0f">
+
+  <!-- Ícono de la pestaña: un octágono rojo dibujado en SVG (no es un archivo aparte) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='9.79,1 22.21,1 31,9.79 31,22.21 22.21,31 9.79,31 1,22.21 1,9.79' fill='%23e63946'/%3E%3C/svg%3E">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+
+  <!-- Íconos de Font Awesome 6 desde CDN (solo CSS, sin JavaScript) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="header" id="header">
+    <div class="contenedor header-fila">
+      <a class="logo" href="#inicio">
+        <svg class="logo-octagono" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <polygon points="9.79,1 22.21,1 31,9.79 31,22.21 22.21,31 9.79,31 1,22.21 1,9.79" fill="#e63946" />
+          <polygon points="11.86,6 20.14,6 26,11.86 26,20.14 20.14,26 11.86,26 6,20.14 6,11.86" fill="none" stroke="#0f0f0f" stroke-width="2" />
+        </svg>
+        Bastión MMA
+      </a>
+>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-barra" aria-hidden="true"></span>
+        <span class="menu-barra" aria-hidden="true"></span>
+        <span class="menu-barra" aria-hidden="true"></span>
+        <span class="visualmente-oculto">Abrir menú</span>
+      </button>
+
+      <nav class="nav" id="menu-principal" aria-label="Principal">
+        <ul class="nav-lista">
+          <li><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li><a class="nav-link" href="#disciplinas">Disciplinas</a></li>
+          <li><a class="nav-link" href="#horarios">Horarios</a></li>
+          <li><a class="nav-link" href="#planes">Planes</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
+          <li><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-cta-item"><a class="boton boton-primario nav-cta" href="#contacto">Clase de prueba gratis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <!-- Malla tipo jaula, solo decorativa (se dibuja con CSS) -->
+      <div class="hero-malla" aria-hidden="true"></div>
+
+      <div class="contenedor hero-contenido">
+        <h1 class="hero-titulo" id="hero-titulo">
+          <span class="hero-linea">De principiante</span>
+          <span class="hero-linea">a peleador.</span>
+        </h1>
+
+        <p class="hero-bajada">
+          MMA, Muay Thai, Jiu-Jitsu Brasileño y preparación física en un mismo lugar.
+          Tu primera clase es gratis y no necesitas experiencia.
+        </p>
+
+        <div class="hero-acciones">
+          <a class="boton boton-primario boton-grande" href="#contacto">Agendar clase de prueba</a>
+          <a class="boton boton-secundario boton-grande" href="#horarios">Ver horarios</a>
+        </div>
+
+        <div class="proxima-clase" id="proxima-clase" hidden>
+          <div class="proxima-info">
+            <p class="proxima-etiqueta"><span class="punto-vivo" aria-hidden="true"></span>Próxima clase</p>
+            <p class="proxima-cuando" id="proxima-cuando"></p>
+            <p class="proxima-que" id="proxima-que"></p>
+          </div>
+          <button type="button" class="boton boton-secundario" id="proxima-reservar">Reservar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="nosotros" aria-labelledby="titulo-nosotros">
+      <div class="contenedor nosotros-grid">
+        <div class="nosotros-texto">
+          <h2 class="titulo-seccion" id="titulo-nosotros">Entrenamos duro. Entrenamos seguros.</h2>
+          <p class="bajada">
+            Bastión es un club de artes marciales mixtas con una regla desde el primer día:
+            el que más sabe cuida al que recién llega. Planificamos cada clase por nivel para que
+            un principiante y un competidor progresen en el mismo tatami.
+          </p>
+        </div>
+
+        <ul class="pilares">
+          <li class="pilar">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <h3>Seguridad primero</h3>
+            <p>Entrada en calor guiada, protecciones obligatorias y sparring solo con supervisión del coach.</p>
+          </li>
+          <li class="pilar">
+            <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+            <h3>Respeto en el tatami</h3>
+            <p>Sin egos. Cuidamos al compañero, respetamos el ritmo de cada uno y el que sabe más ayuda al que empieza.</p>
+          </li>
+          <li class="pilar">
+            <i class="fa-solid fa-stairs" aria-hidden="true"></i>
+            <h3>Principiantes y competidores</h3>
+            <p>Grupos por nivel y un equipo de competencia con planificación propia para torneos amateur y profesionales.</p>
+          </li>
+          <li class="pilar">
+            <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
+            <h3>Equipamiento profesional</h3>
+            <p>Entrenas donde se preparan nuestros peleadores: jaula, bolsas, tatami y sala de preparación física.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contenedor">
+        <ul class="equipamiento" aria-label="Equipamiento del gimnasio">
+          <li><strong>Octágono</strong> reglamentario de 7 metros</li>
+          <li><strong>150 m²</strong> de tatami</li>
+          <li><strong>18 bolsas</strong> pesadas</li>
+          <li><strong>Sala funcional</strong> con kettlebells, sogas y trineo</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion seccion--carbon" id="disciplinas" aria-labelledby="titulo-disciplinas">
+      <div class="contenedor">
+        <header class="encabezado-seccion">
+          <h2 class="titulo-seccion" id="titulo-disciplinas">Disciplinas</h2>
+          <p class="bajada">Cuatro formas de empezar. Con el Pase Libre puedes combinarlas todas.</p>
+        </header>
+
+        <div class="disciplinas">
+          <article class="disciplina">
+            <div class="disciplina-media">
+              <i class="fa-solid fa-hand-fist disciplina-icono" aria-hidden="true"></i>
+              <img src="https://images.pexels.com/photos/5485439/pexels-photo-5485439.jpeg?auto=compress&cs=tinysrgb&w=900"
+                   alt="Dos peleadores haciendo sparring dentro de la jaula de un gimnasio"
+                   width="900" height="600" loading="lazy" decoding="async" data-respaldo>
+            </div>
+            <div class="disciplina-cuerpo">
+              <h3>MMA Integral</h3>
+              <p>Golpes, derribos y lucha en el suelo unidos en un solo sistema. Aprendes a pasar de una distancia a otra como en un combate real.</p>
+              <p class="nivel">Nivel recomendado: <strong>Intermedio</strong></p>
+              <a class="enlace" href="#horarios" data-ver-horarios="MMA">Ver horarios de MMA</a>
+            </div>
+          </article>
+
+          <article class="disciplina">
+            <div class="disciplina-media">
+              <i class="fa-solid fa-hand-back-fist disciplina-icono" aria-hidden="true"></i>
+              <img src="https://images.pexels.com/photos/8612030/pexels-photo-8612030.jpeg?auto=compress&cs=tinysrgb&w=900"
+                   alt="Un hombre y una mujer entrenando Muay Thai en un ring"
+                   width="900" height="600" loading="lazy" decoding="async" data-respaldo>
+            </div>
+            <div class="disciplina-cuerpo">
+              <h3>Muay Thai / Striking</h3>
+              <p>El arte de las ocho armas: puños, patadas, codos y rodillas. Mucho trabajo de paos, técnica y acondicionamiento.</p>
+              <p class="nivel">Nivel recomendado: <strong>Desde cero</strong></p>
+              <a class="enlace" href="#horarios" data-ver-horarios="Muay Thai">Ver horarios de Muay Thai</a>
+            </div>
+          </article>
+
+          <article class="disciplina">
+            <div class="disciplina-media">
+              <i class="fa-solid fa-people-pulling disciplina-icono" aria-hidden="true"></i>
+              <img src="https://images.pexels.com/photos/38732383/pexels-photo-38732383.jpeg?auto=compress&cs=tinysrgb&w=900"
+                   alt="Dos personas practicando Jiu-Jitsu Brasileño sobre el tatami"
+                   width="900" height="675" loading="lazy" decoding="async" data-respaldo>
+            </div>
+            <div class="disciplina-cuerpo">
+              <h3>BJJ (Jiu-Jitsu Brasileño)</h3>
+              <p>Control, palancas y estrangulaciones. Aprendes a ganar posición y a defenderte desde abajo con técnica, no con fuerza.</p>
+              <p class="nivel">Nivel recomendado: <strong>Desde cero</strong></p>
+              <a class="enlace" href="#horarios" data-ver-horarios="BJJ">Ver horarios de BJJ</a>
+            </div>
+          </article>
+
+          <article class="disciplina">
+            <div class="disciplina-media">
+              <i class="fa-solid fa-dumbbell disciplina-icono" aria-hidden="true"></i>
+              <img src="https://images.pexels.com/photos/3766211/pexels-photo-3766211.jpeg?auto=compress&cs=tinysrgb&w=900"
+                   alt="Manos tomando una pesa rusa (kettlebell) durante un entrenamiento"
+                   width="900" height="600" loading="lazy" decoding="async" data-respaldo>
+            </div>
+            <div class="disciplina-cuerpo">
+              <h3>Preparación física / Funcional</h3>
+              <p>Fuerza, potencia y resistencia pensadas para el combate: kettlebells, sogas, trineo y circuitos por rounds.</p>
+              <p class="nivel">Nivel recomendado: <strong>Todos los niveles</strong></p>
+              <a class="enlace" href="#horarios" data-ver-horarios="Funcional">Ver horarios de Funcional</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="horarios" aria-labelledby="titulo-horarios">
+      <div class="contenedor">
+        <header class="encabezado-seccion">
+          <h2 class="titulo-seccion" id="titulo-horarios">Horarios</h2>
+          <p class="bajada">Clases de 60 minutos de lunes a sábado, a la mañana y a la noche.</p>
+        </header>
+
+        <div class="horarios-controles">
+          <div class="filtros" role="group" aria-label="Filtrar horarios por disciplina">
+            <button type="button" class="filtro" data-filtro="Todas" aria-pressed="true">Todas</button>
+            <button type="button" class="filtro" data-filtro="MMA" aria-pressed="false">MMA</button>
+            <button type="button" class="filtro" data-filtro="Muay Thai" aria-pressed="false">Muay Thai</button>
+            <button type="button" class="filtro" data-filtro="BJJ" aria-pressed="false">BJJ</button>
+            <button type="button" class="filtro" data-filtro="Funcional" aria-pressed="false">Funcional</button>
+          </div>
+          <p class="horarios-estado" id="horarios-estado" aria-live="polite"></p>
+        </div>
+
+        <p class="horarios-ayuda">Toca una clase para reservarla como clase de prueba. En celular, desliza la tabla para ver todos los días.</p>
+
+        <div class="tabla-horarios-scroll" tabindex="0" role="region" aria-labelledby="titulo-horarios">
+          <table class="tabla-horarios">
+            <caption class="visualmente-oculto">Clases de la semana por hora y por día</caption>
+            <thead>
+              <tr>
+                <th scope="col">Hora</th>
+                <th scope="col">Lunes</th>
+                <th scope="col">Martes</th>
+                <th scope="col">Miércoles</th>
+                <th scope="col">Jueves</th>
+                <th scope="col">Viernes</th>
+                <th scope="col">Sábado</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-horarios">
+              <!-- Lo completa main.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--carbon" id="planes" aria-labelledby="titulo-planes">
+      <div class="contenedor">
+        <header class="encabezado-seccion">
+          <h2 class="titulo-seccion" id="titulo-planes">Planes y precios</h2>
+          <p class="bajada">Sin matrícula ni permanencia. Si pagas por trimestre o por año, ahorras.</p>
+        </header>
+
+        <!-- Mismas tres opciones que tu tabla "miembros" (plan_pago) -->
+        <fieldset class="selector-pago">
+          <legend>¿Cómo prefieres pagar?</legend>
+          <div class="selector-opciones">
+            <label>
+              <input type="radio" name="modalidad" value="Mensual" checked>
+              <span>Mensual <small>Precio de lista</small></span>
+            </label>
+            <label>
+              <input type="radio" name="modalidad" value="Trimestral">
+              <span>Trimestral <small>10% menos</small></span>
+            </label>
+            <label>
+              <input type="radio" name="modalidad" value="Anual">
+              <span>Anual <small>20% menos</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="planes">
+          <article class="tarjeta-plan" data-precio="35000">
+            <h3>Plan Inicial</h3>
+            <p class="plan-descripcion">Para empezar con una disciplina.</p>
+            <p class="precio"><span class="precio-valor">$35.000</span><span class="precio-periodo">/mes</span></p>
+            <p class="precio-detalle">Pagas mes a mes, sin permanencia.</p>
+            <ul class="beneficios">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>2 clases por semana</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>1 disciplina a elección</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Evaluación inicial con un coach</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Préstamo de guantes y protecciones el primer mes</li>
+            </ul>
+            <a class="boton boton-secundario" href="#contacto">Empezar con una clase gratis</a>
+          </article>
+
+          <article class="tarjeta-plan tarjeta-plan--destacada" data-precio="52000">
+            <p class="plan-insignia">El más elegido</p>
+            <h3>Pase Libre</h3>
+            <p class="plan-descripcion">Entrena todo, todas las veces que quieras.</p>
+            <p class="precio"><span class="precio-valor">$52.000</span><span class="precio-periodo">/mes</span></p>
+            <p class="precio-detalle">Pagas mes a mes, sin permanencia.</p>
+            <ul class="beneficios">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Clases ilimitadas</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Todas las disciplinas</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Open mat de los sábados</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Sala funcional en horario libre</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Seguimiento de progreso cada 3 meses</li>
+            </ul>
+            <a class="boton boton-primario" href="#contacto">Empezar con una clase gratis</a>
+          </article>
+
+          <article class="tarjeta-plan" data-precio="70000">
+            <h3>Plan Competidor</h3>
+            <p class="plan-descripcion">Para quienes se preparan para pelear.</p>
+            <p class="precio"><span class="precio-valor">$70.000</span><span class="precio-periodo">/mes</span></p>
+            <p class="precio-detalle">Pagas mes a mes, sin permanencia.</p>
+            <ul class="beneficios">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Todo lo del Pase Libre</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Sparring dirigido, con aprobación del coach</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Plan de preparación para torneos</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>1 clase privada por mes</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>Seguimiento con nutricionista deportivo</li>
+            </ul>
+            <a class="boton boton-secundario" href="#contacto">Empezar con una clase gratis</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="entrenadores" aria-labelledby="titulo-entrenadores">
+      <div class="contenedor">
+        <header class="encabezado-seccion">
+          <h2 class="titulo-seccion" id="titulo-entrenadores">Entrenadores</h2>
+          <p class="bajada">Compitieron, siguen entrenando y saben enseñar desde cero.</p>
+        </header>
+
+        <div class="coaches">
+          <article class="coach">
+            <div class="coach-cabecera">
+              <div class="coach-avatar" aria-hidden="true"><span>MR</span></div>
+              <div>
+                <h3>Santiago Gil</h3>
+                <p class="coach-rol">Head coach de MMA</p>
+              </div>
+            </div>
+            <dl class="coach-datos">
+              <div><dt>Especialidad</dt><dd>MMA y lucha</dd></div>
+              <div><dt>Experiencia</dt><dd>15 años</dd></div>
+              <div><dt>Logro</dt><dd>Récord profesional 9-3</dd></div>
+            </dl>
+            <p class="coach-bio">Peleó en ligas profesionales de Argentina y Brasil. Arma la preparación del equipo de competencia.</p>
+          </article>
+
+          <article class="coach">
+            <div class="coach-cabecera">
+              <div class="coach-avatar" aria-hidden="true"><span>LF</span></div>
+              <div>
+                <h3>Maximo Agüero</h3>
+                <p class="coach-rol">Coach de Muay Thai y Funcional</p>
+              </div>
+            </div>
+            <dl class="coach-datos">
+              <div><dt>Especialidad</dt><dd>Muay Thai</dd></div>
+              <div><dt>Experiencia</dt><dd>10 años</dd></div>
+              <div><dt>Logro</dt><dd>Campeon nacional amateur</dd></div>
+            </dl>
+            <p class="coach-bio">Profesor de Educación Física. Lleva los grupos de striking desde cero y diseña la preparación física.</p>
+          </article>
+
+          <article class="coach">
+            <div class="coach-cabecera">
+              <div class="coach-avatar" aria-hidden="true"><span>DA</span></div>
+              <div>
+                <h3>Diego Acosta</h3>
+                <p class="coach-rol">Profesor de BJJ</p>
+              </div>
+            </div>
+            <dl class="coach-datos">
+              <div><dt>Especialidad</dt><dd>Gi y No-Gi</dd></div>
+              <div><dt>Experiencia</dt><dd>12 años</dd></div>
+              <div><dt>Logro</dt><dd>Cinturón negro 2.º grado</dd></div>
+            </dl>
+            <p class="coach-bio">Enseña Jiu-Jitsu con foco en defensa personal y competencia. Coordina el open mat de los sábados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--carbon" id="faq" aria-labelledby="titulo-faq">
+      <div class="contenedor faq-grid">
+        <div class="faq-intro">
+          <h2 class="titulo-seccion" id="titulo-faq">Preguntas frecuentes</h2>
+          <p class="bajada">Lo que más nos preguntan antes de la primera clase. ¿Te quedó otra duda? Escríbenos y te respondemos en el día.</p>
+          <a class="boton boton-secundario" href="https://wa.me/5491100000000?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20clase%20de%20prueba." target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Escribir por WhatsApp
+          </a>
+        </div>
+
+        <div class="faq-lista">
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-pregunta" aria-expanded="false" aria-controls="faq-respuesta-1">
+                ¿Tengo que comprar guantes o protecciones para la primera clase?
+                <span class="faq-icono" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-respuesta" id="faq-respuesta-1">
+              <div>
+                <p>No. En la clase de prueba te prestamos guantes, vendas, canilleras y kimono para BJJ. Solo trae ropa cómoda, una toalla y agua. Si decides quedarte, el coach te ayuda a elegir tu propio equipo.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-pregunta" aria-expanded="false" aria-controls="faq-respuesta-2">
+                ¿Necesito experiencia previa?
+                <span class="faq-icono" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-respuesta" id="faq-respuesta-2">
+              <div>
+                <p>No. Muay Thai, BJJ y Funcional arrancan desde cero y el coach adapta cada ejercicio a tu nivel. Para MMA Integral conviene tener algo de base, pero puedes hacer la clase de prueba igual para conocer el ritmo.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-pregunta" aria-expanded="false" aria-controls="faq-respuesta-3">
+                ¿Desde qué edad se puede entrenar?
+                <span class="faq-icono" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-respuesta" id="faq-respuesta-3">
+              <div>
+                <p>Los grupos son para mayores de 16 años. Entre los 14 y los 15 años se puede entrenar con una autorización firmada por madre, padre o tutor. No hay edad máxima: cada uno entrena a su ritmo.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-pregunta" aria-expanded="false" aria-controls="faq-respuesta-4">
+                ¿Necesito apto médico?
+                <span class="faq-icono" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-respuesta" id="faq-respuesta-4">
+              <div>
+                <p>Para la clase de prueba alcanza con completar una declaración de salud en recepción. Para inscribirte como socio te pedimos un apto médico de menos de un año, que puedes presentar dentro de los primeros 15 días.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-pregunta" aria-expanded="false" aria-controls="faq-respuesta-5">
+                ¿Hay sparring desde el primer día?
+                <span class="faq-icono" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-respuesta" id="faq-respuesta-5">
+              <div>
+                <p>No. El sparring es solo para socios con al menos tres meses de entrenamiento y aprobación del coach. Siempre es controlado y con protecciones completas.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-pregunta" aria-expanded="false" aria-controls="faq-respuesta-6">
+                ¿Cómo se paga la cuota?
+                <span class="faq-icono" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-respuesta" id="faq-respuesta-6">
+              <div>
+                <p>Puedes pagar mes a mes, por trimestre (10% de descuento) o por año (20% de descuento), en efectivo, por transferencia o con tarjeta de débito.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="seccion" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor contacto-grid">
+        <div class="contacto-principal">
+          <header class="encabezado-seccion">
+            <h2 class="titulo-seccion" id="titulo-contacto">Tu primera clase es gratis</h2>
+            <p class="bajada">Elige disciplina y horario, y te confirmamos por WhatsApp. No necesitas experiencia ni equipo propio.</p>
+          </header>
+
+          <form id="form-prueba" class="form-prueba" tabindex="-1">
+            <div class="campos-2">
+              <div class="campo">
+                <label for="prueba-nombre">Nombre y apellido</label>
+                <input type="text" id="prueba-nombre" name="nombre" maxlength="80" required autocomplete="name" placeholder="Ana Pérez">
+              </div>
+              <div class="campo">
+                <label for="prueba-telefono">WhatsApp</label>
+                <input type="tel" id="prueba-telefono" name="telefono" minlength="8" maxlength="20" required autocomplete="tel" inputmode="tel" placeholder="11 2345 6789">
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="prueba-email">Email <span class="opcional">(opcional)</span></label>
+              <input type="email" id="prueba-email" name="email" maxlength="120" autocomplete="email" placeholder="ana@correo.com">
+            </div>
+
+            <div class="campos-2">
+              <div class="campo">
+                <label for="prueba-disciplina">Disciplina</label>
+                <select id="prueba-disciplina" name="disciplina" required>
+                  <option value="" selected disabled>Elige una disciplina</option>
+                  <option value="MMA">MMA Integral</option>
+                  <option value="Muay Thai">Muay Thai / Striking</option>
+                  <option value="BJJ">BJJ (Jiu-Jitsu Brasileño)</option>
+                  <option value="Funcional">Preparación física / Funcional</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="prueba-clase">Día y horario</label>
+                <!-- main.js lo llena con las clases de la disciplina elegida -->
+                <select id="prueba-clase" name="clase" required disabled>
+                  <option value="">Primero elige una disciplina</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="campo campo-radios">
+              <legend>Experiencia previa</legend>
+              <div class="radios">
+                <label class="radio-chip"><input type="radio" name="experiencia" value="Nunca entrené" required><span>Nunca entrené</span></label>
+                <label class="radio-chip"><input type="radio" name="experiencia" value="Menos de 1 año"><span>Menos de 1 año</span></label>
+                <label class="radio-chip"><input type="radio" name="experiencia" value="Más de 1 año"><span>Más de 1 año</span></label>
+                <label class="radio-chip"><input type="radio" name="experiencia" value="Compito"><span>Compito</span></label>
+              </div>
+            </fieldset>
+
+            <div class="campo">
+              <label for="prueba-comentario">¿Alguna lesión o algo que debamos saber? <span class="opcional">(opcional)</span></label>
+              <textarea id="prueba-comentario" name="comentario" rows="3" maxlength="300"></textarea>
+            </div>
+
+            <div class="form-envio">
+              <button type="submit" class="boton boton-primario boton-grande boton-ancho">Agendar mi clase de prueba</button>
+              <p class="nota-form">Usamos tus datos solo para coordinar la clase.</p>
+              <p id="estado-prueba" class="estado" role="status"></p>
+            </div>
+          </form>
+
+          <div class="confirmacion" id="confirmacion-prueba" tabindex="-1" hidden>
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <h3>Clase de prueba agendada</h3>
+            <p id="confirmacion-texto"></p>
+            <button type="button" class="boton boton-secundario" id="otra-clase">Agendar otra clase</button>
+          </div>
+        </div>
+
+        <aside class="contacto-info" aria-labelledby="titulo-ubicacion">
+          <h3 id="titulo-ubicacion">Dónde estamos</h3>
+          <ul class="datos-contacto">
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <div><strong>Dirección</strong><span>Av. Ejemplo 1234, Buenos Aires</span></div>
+            </li>
+            <li>
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <div><strong>Atención</strong><span>Lunes a viernes de 7 a 22 h. Sábados de 9 a 13 h.</span></div>
+            </li>
+            <li>
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              <div><strong>WhatsApp</strong><a href="https://wa.me/5491100000000" target="_blank" rel="noopener">+54 9 11 0000-0000</a></div>
+            </li>
+          </ul>
+          <div class="mapa">
+            <iframe title="Mapa con la ubicación del gimnasio"
+                    src="https://maps.google.com/maps?q=Buenos%20Aires%2C%20Argentina&z=13&output=embed"
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Buenos%20Aires%2C%20Argentina" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="seccion seccion--carbon recepcion" id="recepcion" aria-labelledby="titulo-recepcion">
+      <div class="contenedor">
+        <header class="encabezado-seccion">
+          <h2 class="titulo-seccion titulo-seccion--chico" id="titulo-recepcion">Panel de recepción</h2>
+          <p class="bajada">Uso interno: registra socios y revisa quién pidió una clase de prueba. En un sitio publicado, este panel iría protegido con usuario y contraseña.</p>
+        </header>
+
+        <div class="recepcion-grid">
+          <article class="panel" aria-labelledby="titulo-alta">
+            <h3 id="titulo-alta">Registrar socio</h3>
+            <form id="form-miembro" class="form-miembro">
+              <div class="campo">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" maxlength="80" required
+                       placeholder="Ana Pérez" autocomplete="off">
+              </div>
+              <div class="campo">
+                <label for="plan_pago">Plan de pago</label>
+                <select id="plan_pago" name="plan_pago" required>
+                  <option value="Mensual">Mensual</option>
+                  <option value="Trimestral">Trimestral</option>
+                  <option value="Anual">Anual</option>
+                </select>
+              </div>
+              <button type="submit" class="boton boton-primario">Registrar socio</button>
+            </form>
+            <p id="mensaje" class="estado" role="status"></p>
+          </article>
+
+          <article class="panel" aria-labelledby="titulo-lista">
+            <h3 id="titulo-lista">Socios registrados: <span id="contador">0</span></h3>
+            <div class="tabla-scroll">
+              <table class="tabla">
+                <thead>
+                  <tr><th>N.º</th><th>Nombre</th><th>Plan</th><th>Fecha de registro</th></tr>
+                </thead>
+                <tbody id="tabla-miembros"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel" aria-labelledby="titulo-solicitudes">
+          <h3 id="titulo-solicitudes">Solicitudes de clase de prueba: <span id="contador-solicitudes">0</span></h3>
+          <div class="tabla-scroll">
+            <table class="tabla">
+              <thead>
+                <tr><th>Fecha</th><th>Nombre</th><th>Contacto</th><th>Disciplina</th><th>Día y hora</th><th>Experiencia</th></tr>
+              </thead>
+              <tbody id="tabla-solicitudes"></tbody>
+            </table>
+          </div>
+          <p id="mensaje-solicitudes" class="estado" role="status"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor footer-grid">
+      <div class="footer-marca">
+        <a class="logo" href="#inicio">
+          <svg class="logo-octagono" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <polygon points="9.79,1 22.21,1 31,9.79 31,22.21 22.21,31 9.79,31 1,22.21 1,9.79" fill="#e63946" />
+            <polygon points="11.86,6 20.14,6 26,11.86 26,20.14 20.14,26 11.86,26 6,20.14 6,11.86" fill="none" stroke="#0f0f0f" stroke-width="2" />
+          </svg>
+          Bastión MMA
+        </a>
+        <p>Club de MMA, Muay Thai, BJJ y preparación física para principiantes y competidores.</p>
+        <ul class="redes">
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="visualmente-oculto">Instagram</span></a></li>
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span class="visualmente-oculto">Facebook</span></a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span class="visualmente-oculto">YouTube</span></a></li>
+          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span class="visualmente-oculto">TikTok</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Secciones del sitio">
+        <h2 class="footer-titulo">Secciones</h2>
+        <ul>
+          <li><a href="#disciplinas">Disciplinas</a></li>
+          <li><a href="#horarios">Horarios</a></li>
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="#entrenadores">Entrenadores</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="#recepcion">Panel de recepción</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-titulo">Contacto</h2>
+        <address>
+          Av. Ejemplo 1234, Buenos Aires<br>
+          WhatsApp: <a href="https://wa.me/5491100000000" target="_blank" rel="noopener">+54 9 11 0000-0000</a>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-titulo">Atención</h2>
+        <p>Lunes a viernes de 7 a 22 h<br>Sábados de 9 a 13 h</p>
+      </div>
+    </div>
+
+    <div class="contenedor footer-base">
+      <p>© <span id="anio">2026</span> Bastión MMA.PROFE APROBAME PORFAVOR </p>
+      <p>Fotos: Bruno Bueno, RDNE Stock project, Mica Bassa y Andrea Piacquadio en <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>.</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/5491100000000?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20clase%20de%20prueba%20gratis." target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span class="visualmente-oculto">Escríbenos por WhatsApp</span>
+  </a>
+
+  <script src="main.js"></script>
+</body>
+</html>

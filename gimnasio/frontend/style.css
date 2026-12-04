@@ -1,0 +1,1876 @@
+/* =============================================================
+   style.css — Bastión MMA
+   -------------------------------------------------------------
+   Índice
+     1. Variables (colores, tipografía, medidas)
+     2. Base y utilidades
+     3. Botones y enlaces
+     4. Navbar fija
+     5. Hero (portada)
+     6. Sobre nosotros / Filosofía
+     7. Disciplinas
+     8. Grilla de horarios
+     9. Planes y precios
+    10. Entrenadores
+    11. Preguntas frecuentes (acordeón)
+    12. Clase de prueba: formulario, datos y mapa
+    13. Panel de recepción (tu formulario y tabla originales)
+    14. Footer y botón de WhatsApp
+    15. Menos movimiento (accesibilidad)
+
+   Se diseña primero para celular y con @media (min-width: ...)
+   se agregan columnas a medida que la pantalla crece.
+   ============================================================= */
+
+
+/* ── 1. VARIABLES ─────────────────────────────────────────── */
+:root {
+  /* Paleta */
+  --negro: #0f0f0f;         /* fondo principal */
+  --carbon: #1a1a1a;        /* secciones alternas */
+  --grafito: #242424;       /* tarjetas y bloques sobre carbón */
+  --borde: #333333;         /* bordes y divisores */
+  --borde-campo: #4a4a4a;   /* borde de inputs (un poco más visible) */
+  --blanco: #f5f5f5;        /* texto principal */
+  --gris: #b8b8b8;          /* texto secundario */
+  --gris-oscuro: #8c8c8c;   /* textos de apoyo */
+  --rojo: #e63946;          /* acción y estados activos */
+  --rojo-oscuro: #c1121f;   /* hover de botones rojos */
+  --verde-whatsapp: #25d366;
+
+  /* Una sola familia (Archivo) usada en dos anchos:
+     angosta y muy gruesa para títulos, normal para leer. */
+  --fuente: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --fuente-titulos: "Archivo", "Arial Narrow", Impact, sans-serif;
+
+  /* Medidas */
+  --alto-header: 72px;
+  --ancho-max: 1200px;
+  --radio: 4px;             /* botones y campos */
+  --radio-tarjeta: 8px;     /* tarjetas y paneles */
+  --octagono: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
+
+  color-scheme: dark;       /* selects, scroll y controles nativos en modo oscuro */
+}
+
+
+/* ── 2. BASE Y UTILIDADES ─────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Al saltar a una sección (#horarios...), deja lugar para la navbar fija */
+  scroll-padding-top: calc(var(--alto-header) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, p, ul, dl, dd, figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* El atributo hidden siempre oculta, aunque el elemento tenga display: flex */
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--rojo);
+  color: #fff;
+}
+
+/* Oculta visualmente pero lo siguen leyendo los lectores de pantalla */
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--rojo);
+  color: #fff;
+  font-weight: 700;
+  border-radius: var(--radio);
+  text-decoration: none;
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+.contenedor {
+  width: min(100% - 2.5rem, var(--ancho-max));
+  margin-inline: auto;
+}
+
+.seccion {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.seccion--carbon {
+  background: var(--carbon);
+}
+
+/* Títulos de sección: Archivo angosta (62%) y en peso 900, como un afiche de pelea */
+.titulo-seccion {
+  font-family: var(--fuente-titulos);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(2.75rem, 6.5vw, 4.75rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.encabezado-seccion {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.bajada {
+  max-width: 60ch;
+  color: var(--gris);
+  font-size: 1.125rem;
+}
+
+h3 {
+  font-size: 1.3125rem;
+  font-stretch: 87.5%;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+
+/* ── 3. BOTONES Y ENLACES ─────────────────────────────────── */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-size: 1rem;
+  font-stretch: 87.5%;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-primario {
+  background: var(--rojo);
+  color: #fff;
+}
+
+.boton-primario:hover {
+  background: var(--rojo-oscuro);
+}
+
+.boton-secundario {
+  background: transparent;
+  color: var(--blanco);
+  border-color: rgb(245 245 245 / 0.45);
+}
+
+.boton-secundario:hover {
+  background: rgb(245 245 245 / 0.06);
+  border-color: var(--blanco);
+}
+
+.boton-grande {
+  min-height: 54px;
+  padding-inline: 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.boton-ancho {
+  width: 100%;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.enlace {
+  color: var(--blanco);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--rojo);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.enlace:hover {
+  color: var(--rojo);
+}
+
+
+/* ── 4. NAVBAR FIJA ───────────────────────────────────────── */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--alto-header);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* main.js agrega "con-fondo" al bajar, y "menu-abierto" al abrir el menú en celular */
+.header.con-fondo,
+.header.menu-abierto {
+  background: rgb(15 15 15 / 0.96);
+  border-bottom-color: var(--borde);
+}
+
+.header-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--blanco);
+  font-family: var(--fuente-titulos);
+  font-size: 1.375rem;
+  font-stretch: 75%;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.logo-octagono {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.menu-toggle {
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+
+.menu-barra {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--blanco);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+/* Las tres barras se convierten en una X cuando el menú está abierto */
+.menu-toggle[aria-expanded="true"] .menu-barra:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-barra:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-barra:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* En celular el menú es un panel que baja desde la navbar */
+.nav {
+  position: fixed;
+  top: var(--alto-header);
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - var(--alto-header));
+  overflow-y: auto;
+  padding: 0.5rem 1.25rem 1.5rem;
+  background: var(--negro);
+  border-bottom: 1px solid var(--borde);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.5rem);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.nav.abierto {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.nav-lista {
+  display: grid;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.9rem 0.25rem;
+  font-size: 1.125rem;
+  font-stretch: 87.5%;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--borde);
+}
+
+/* main.js marca con aria-current el enlace de la sección que se está viendo */
+.nav-link[aria-current="true"] {
+  color: var(--rojo);
+}
+
+.nav-cta-item {
+  margin-top: 1.25rem;
+}
+
+.nav-cta {
+  width: 100%;
+}
+
+/* Escritorio: enlaces en fila y botón destacado a la derecha */
+@media (min-width: 1080px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background: none;
+    border: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .nav-lista {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    position: relative;
+    padding: 0.5rem 0.8rem;
+    color: var(--gris);
+    font-size: 1rem;
+    border: 0;
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current="true"] {
+    color: var(--blanco);
+  }
+
+  /* Línea roja debajo del enlace activo */
+  .nav-link[aria-current="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 0.15rem;
+    height: 2px;
+    background: var(--rojo);
+  }
+
+  .nav-cta-item {
+    margin: 0 0 0 0.75rem;
+  }
+
+  .nav-cta {
+    width: auto;
+    min-height: 44px;
+  }
+}
+
+
+/* ── 5. HERO ──────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  isolation: isolate;          /* las capas de fondo (z-index negativo) quedan dentro del hero */
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* En celular, más espacio abajo para que el botón de WhatsApp no tape el cuadro "Próxima clase" */
+  padding-block: calc(var(--alto-header) + 3rem) 6.5rem;
+  overflow: hidden;
+  background: var(--negro);
+}
+
+@media (min-width: 600px) {
+  .hero {
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+  }
+}
+
+/* Capa 1: la foto, en blanco y negro para que el único color sea el rojo */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: url("https://images.pexels.com/photos/5616859/pexels-photo-5616859.jpeg?auto=compress&cs=tinysrgb&w=1920") 60% center / cover no-repeat;
+  filter: grayscale(1) contrast(1.1) brightness(0.6);
+}
+
+/* Capa 2: degradés para que el texto se lea sobre la foto */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, var(--negro) 0%, rgb(15 15 15 / 0.8) 40%, rgb(15 15 15 / 0.25) 100%),
+    linear-gradient(0deg, var(--negro) 0%, transparent 45%);
+}
+
+/* Capa 3: la malla de la jaula, con dos degradés diagonales repetidos.
+   La máscara la desvanece hacia la izquierda, donde está el texto. */
+.hero-malla {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(45deg, rgb(245 245 245 / 0.1) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-45deg, rgb(245 245 245 / 0.1) 0 1px, transparent 1px 28px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 80%);
+  mask-image: linear-gradient(90deg, transparent 20%, #000 80%);
+}
+
+.hero-contenido {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
+}
+
+.hero-titulo {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(3.25rem, 12.5vw, 9.5rem);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.hero-linea {
+  display: block;
+}
+
+.hero-bajada {
+  max-width: 44ch;
+  color: #d4d4d4;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* En celular los dos botones ocupan todo el ancho, uno debajo del otro */
+.hero-acciones .boton {
+  flex: 1 1 15rem;
+}
+
+@media (min-width: 600px) {
+  .hero-acciones .boton {
+    flex: 0 1 auto;
+  }
+}
+
+/* Cuadro "Próxima clase" */
+.proxima-clase {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 26rem);
+  padding: 1rem 1.25rem;
+  background: rgb(15 15 15 / 0.8);
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--rojo);
+  border-radius: 0 var(--radio) var(--radio) 0;
+}
+
+.proxima-info {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.proxima-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gris);
+  font-size: 0.875rem;
+}
+
+.punto-vivo {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--gris-oscuro);
+}
+
+/* Si la próxima clase es hoy, el punto se pone rojo y "late" */
+.es-hoy .punto-vivo {
+  background: var(--rojo);
+  animation: latido 1.6s ease-in-out infinite;
+}
+
+.proxima-cuando {
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+  font-stretch: 75%;
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* Entrada de la portada: el único movimiento automático de la página */
+.hero-linea,
+.hero-bajada,
+.hero-acciones,
+.proxima-clase {
+  animation: subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-linea:nth-child(2) { animation-delay: 0.08s; }
+.hero-bajada             { animation-delay: 0.18s; }
+.hero-acciones           { animation-delay: 0.26s; }
+.proxima-clase           { animation-delay: 0.34s; }
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes latido {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(230 57 70 / 0.6); }
+  50%      { box-shadow: 0 0 0 6px rgb(230 57 70 / 0); }
+}
+
+/* Escritorio: el cuadro de próxima clase pasa a la derecha, alineado abajo con los botones */
+@media (min-width: 1000px) {
+  .hero-contenido {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "titulo   titulo"
+      "bajada   proxima"
+      "acciones proxima";
+    column-gap: 3rem;
+  }
+
+  .hero-titulo    { grid-area: titulo; }
+  .hero-bajada    { grid-area: bajada; }
+  .hero-acciones  { grid-area: acciones; }
+  .proxima-clase  { grid-area: proxima; align-self: end; justify-self: end; }
+}
+
+
+/* ── 6. SOBRE NOSOTROS / FILOSOFÍA ────────────────────────── */
+.nosotros-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.nosotros-texto {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.pilares {
+  display: grid;
+  gap: 2rem 2.5rem;
+}
+
+.pilar {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borde);
+}
+
+.pilar i {
+  margin-bottom: 0.25rem;
+  color: var(--rojo);
+  font-size: 1.5rem;
+}
+
+.pilar p {
+  color: var(--gris);
+}
+
+.equipamiento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--borde);
+}
+
+.equipamiento li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--gris);
+}
+
+/* Viñeta con forma de octágono */
+.equipamiento li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--rojo);
+  clip-path: var(--octagono);
+}
+
+.equipamiento strong {
+  color: var(--blanco);
+}
+
+@media (min-width: 640px) {
+  .pilares {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .nosotros-grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .equipamiento {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
+/* ── 7. DISCIPLINAS ───────────────────────────────────────── */
+.disciplinas {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.disciplina {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--negro);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+/* El fondo con ícono queda debajo de la foto: se ve solo si la foto no carga */
+.disciplina-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 70% 30%, #2c2c2c, var(--negro) 75%);
+}
+
+.disciplina-icono {
+  color: #444;
+  font-size: 2.75rem;
+}
+
+.disciplina-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08) brightness(0.85);
+}
+
+/* main.js agrega esta clase si la imagen da error */
+.disciplina-media img.img-rota {
+  display: none;
+}
+
+.disciplina-cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem 1.5rem 1.75rem;
+}
+
+.disciplina-cuerpo p {
+  color: var(--gris);
+}
+
+.disciplina-cuerpo .nivel {
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+
+.nivel strong {
+  color: var(--blanco);
+}
+
+.disciplina .enlace {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 600px) {
+  .disciplinas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .disciplinas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
+/* ── 8. GRILLA DE HORARIOS ────────────────────────────────── */
+
+/* Color de cada disciplina: lo usan los filtros (como leyenda) y los bloques de la tabla.
+   Todos salen de la paleta: rojo, rojo claro, blanco y gris. */
+[data-filtro="MMA"],       [data-disciplina="MMA"]       { --color-disciplina: var(--rojo); }
+[data-filtro="Muay Thai"], [data-disciplina="Muay Thai"] { --color-disciplina: #f4a3a9; }
+[data-filtro="BJJ"],       [data-disciplina="BJJ"]       { --color-disciplina: var(--blanco); }
+[data-filtro="Funcional"], [data-disciplina="Funcional"] { --color-disciplina: #7d7d7d; }
+
+.horarios-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: var(--blanco);
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--borde-campo);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Muestra de color al lado del nombre (el botón "Todas" no tiene) */
+.filtro::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--color-disciplina);
+  border-radius: 2px;
+}
+
+.filtro[data-filtro="Todas"]::before {
+  display: none;
+}
+
+.filtro:hover {
+  border-color: var(--gris);
+}
+
+.filtro[aria-pressed="true"] {
+  background: var(--rojo);
+  border-color: var(--rojo);
+  color: #fff;
+}
+
+.filtro[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.8);
+}
+
+.horarios-estado {
+  color: var(--gris);
+  font-weight: 600;
+}
+
+.horarios-ayuda {
+  margin-bottom: 1.25rem;
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+
+/* En celular la tabla se desliza de costado; la columna de la hora queda fija */
+.tabla-horarios-scroll {
+  overflow-x: auto;
+  background: var(--carbon);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+.tabla-horarios {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tabla-horarios th,
+.tabla-horarios td {
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--borde);
+  border-left: 1px solid var(--borde);
+}
+
+.tabla-horarios thead th {
+  padding: 0.85rem 0.75rem;
+  background: var(--negro);
+  color: var(--gris);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.tabla-horarios tbody th {
+  padding-top: 0.75rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.125rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tabla-horarios th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 5.25rem;
+  background: var(--negro);
+  border-left: 0;
+}
+
+.tabla-horarios tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* Bloque de cada clase (main.js crea un <button> o un <div> si es "solo socios") */
+.clase {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  background: var(--grafito);
+  color: var(--blanco);
+  font: inherit;
+  text-align: left;
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--color-disciplina);
+  border-radius: var(--radio);
+}
+
+.clase + .clase {
+  margin-top: 0.4rem;
+}
+
+button.clase {
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button.clase:hover {
+  background: #2e2e2e;
+  border-color: var(--gris-oscuro);
+  border-left-color: var(--color-disciplina);
+}
+
+.clase-nombre {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.clase-detalle {
+  color: var(--gris);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+/* Sparring: se muestra, pero no se puede reservar como prueba */
+.clase--socios {
+  background: transparent;
+  border-style: dashed;
+  border-left-style: solid;
+}
+
+
+/* ── 9. PLANES Y PRECIOS ──────────────────────────────────── */
+.selector-pago {
+  margin: 0 0 2.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.selector-pago legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.selector-opciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  width: min(100%, 30rem);
+  padding: 0.3rem;
+  background: var(--negro);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+}
+
+.selector-opciones label {
+  position: relative;
+}
+
+/* El radio real queda invisible encima: se puede usar con mouse, dedo y teclado */
+.selector-opciones input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.selector-opciones span {
+  display: grid;
+  justify-items: center;
+  padding: 0.5rem 0.5rem;
+  color: var(--gris);
+  font-stretch: 87.5%;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.selector-opciones small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.selector-opciones input:checked + span {
+  background: var(--rojo);
+  color: #fff;
+}
+
+.selector-opciones input:focus-visible + span {
+  outline: 3px solid var(--blanco);
+  outline-offset: 2px;
+}
+
+.planes {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.tarjeta-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem 1.75rem;
+  background: var(--negro);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+.tarjeta-plan--destacada {
+  border: 2px solid var(--rojo);
+}
+
+.plan-insignia {
+  position: absolute;
+  top: 0;
+  left: 1.75rem;
+  padding: 0.3rem 0.75rem;
+  background: var(--rojo);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: var(--radio);
+  transform: translateY(-50%);
+}
+
+.plan-descripcion {
+  color: var(--gris);
+}
+
+.precio {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.precio-valor {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.75rem, 5vw, 3.25rem);
+  font-stretch: 75%;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.precio-periodo {
+  color: var(--gris);
+  font-weight: 600;
+}
+
+.precio-detalle {
+  min-height: 3.2em;   /* evita que las tarjetas "salten" al cambiar el texto */
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+
+.beneficios {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borde);
+}
+
+.beneficios li {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.beneficios i {
+  margin-top: 0.3em;
+  color: var(--rojo);
+}
+
+.tarjeta-plan .boton {
+  margin-top: auto;
+}
+
+@media (min-width: 900px) {
+  .planes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  /* El plan destacado sobresale un poco por arriba y por abajo */
+  .tarjeta-plan--destacada {
+    margin-block: -1rem;
+    padding-block: 3rem;
+  }
+}
+
+
+/* ── 10. ENTRENADORES ─────────────────────────────────────── */
+.coaches {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.coach {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem 1.75rem;
+  background: var(--carbon);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+.coach-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Avatar con forma de octágono: uno rojo atrás y uno oscuro adelante = borde rojo */
+.coach-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 88px;
+  aspect-ratio: 1;
+  background: var(--rojo);
+  clip-path: var(--octagono);
+}
+
+.coach-avatar span {
+  display: grid;
+  place-items: center;
+  width: calc(100% - 6px);
+  aspect-ratio: 1;
+  background: var(--grafito);
+  clip-path: var(--octagono);
+  font-family: var(--fuente-titulos);
+  font-size: 2.25rem;
+  font-stretch: 62%;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.coach-rol {
+  color: var(--gris);
+}
+
+/* Ficha "tale of the tape": dato a la izquierda, valor a la derecha */
+.coach-datos {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--borde);
+}
+
+.coach-datos div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.coach-datos dt {
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+
+.coach-datos dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+.coach-bio {
+  color: var(--gris);
+}
+
+@media (min-width: 900px) {
+  .coaches {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* ── 11. PREGUNTAS FRECUENTES (ACORDEÓN) ──────────────────── */
+.faq-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.faq-intro {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  align-content: start;
+}
+
+.faq-lista {
+  border-top: 1px solid var(--borde);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--borde);
+}
+
+.faq-item h3 {
+  font: inherit;
+}
+
+.faq-pregunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 1.3rem 0;
+  background: none;
+  color: var(--blanco);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: left;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Ícono + que se convierte en − al abrir */
+.faq-icono {
+  position: relative;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  color: var(--blanco);
+  border: 1px solid var(--borde-campo);
+  border-radius: 50%;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.faq-icono::before,
+.faq-icono::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease;
+}
+
+.faq-icono::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-pregunta:hover .faq-icono,
+.faq-item.abierta .faq-icono {
+  color: var(--rojo);
+  border-color: var(--rojo);
+}
+
+.faq-item.abierta .faq-icono::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* Truco de CSS Grid para animar la altura: la fila pasa de 0fr a 1fr.
+   Solo se cierra si hay JavaScript (clase "js" en <html>); sin JS se ven todas las respuestas. */
+.faq-respuesta {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.js .faq-respuesta {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, visibility 0.3s;
+}
+
+.js .faq-item.abierta .faq-respuesta {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.faq-respuesta > div {
+  overflow: hidden;
+}
+
+.faq-respuesta p {
+  max-width: 65ch;
+  padding: 0 3rem 1.5rem 0;
+  color: var(--gris);
+}
+
+@media (min-width: 960px) {
+  .faq-grid {
+    grid-template-columns: 4fr 7fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .faq-intro {
+    position: sticky;
+    top: calc(var(--alto-header) + 2rem);
+  }
+}
+
+
+/* ── 12. CLASE DE PRUEBA: FORMULARIO, DATOS Y MAPA ────────── */
+.contacto-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.form-prueba {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: var(--carbon);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+/* Recibe el foco desde la grilla de horarios; no hace falta el contorno */
+.form-prueba:focus {
+  outline: none;
+}
+
+.campos-2 {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.campo label,
+.campo legend {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.opcional {
+  color: var(--gris-oscuro);
+  font-weight: 400;
+}
+
+/* Campos de texto, email, teléfono, selects y textarea (de los dos formularios) */
+:where(input[type="text"], input[type="tel"], input[type="email"], select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.85rem;
+  background: var(--negro);
+  color: var(--blanco);
+  font: inherit;
+  border: 1px solid var(--borde-campo);
+  border-radius: var(--radio);
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+::placeholder {
+  color: #8a8a8a;
+  opacity: 1;
+}
+
+:where(input, select, textarea):focus-visible {
+  border-color: var(--rojo);
+  outline: 2px solid var(--rojo);
+  outline-offset: 1px;
+}
+
+/* Flecha propia para los select (un SVG dentro del CSS) */
+select {
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8b8b8' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: right 0.85rem center;
+  background-repeat: no-repeat;
+  background-size: 12px;
+  appearance: none;
+}
+
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+option {
+  background: var(--negro);
+  color: var(--blanco);
+}
+
+/* Experiencia previa: radios con forma de "chip" */
+.campo-radios {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.campo-radios legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+}
+
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.radio-chip {
+  position: relative;
+}
+
+.radio-chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.radio-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--negro);
+  color: var(--gris);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: 1px solid var(--borde-campo);
+  border-radius: 999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.radio-chip input:checked + span {
+  background: rgb(230 57 70 / 0.16);
+  color: var(--blanco);
+  border-color: var(--rojo);
+}
+
+.radio-chip input:focus-visible + span {
+  outline: 3px solid var(--blanco);
+  outline-offset: 2px;
+}
+
+/* Botón de envío, aviso y mensaje de estado, más juntos que el resto de los campos */
+.form-envio {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Mensajes de estado (formularios de prueba y de socios).
+   Siempre están en la página (role="status") para que los lectores de pantalla
+   anuncien el texto cuando aparece; vacíos no ocupan alto. */
+.estado {
+  min-height: 1.5em;
+  font-size: 0.9375rem;
+}
+
+.estado:empty {
+  min-height: 0;
+}
+
+.estado[data-tipo="ok"]    { color: #8fd19e; }
+.estado[data-tipo="error"] { color: #ff8a93; }
+.estado[data-tipo="info"]  { color: var(--gris); }
+
+.nota-form {
+  color: var(--gris-oscuro);
+  font-size: 0.875rem;
+}
+
+.confirmacion {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--carbon);
+  border: 1px solid var(--borde);
+  border-top: 3px solid var(--rojo);
+  border-radius: var(--radio-tarjeta);
+}
+
+.confirmacion:focus {
+  outline: none;
+}
+
+.confirmacion i {
+  color: var(--rojo);
+  font-size: 2.5rem;
+}
+
+.confirmacion h3 {
+  font-size: 1.75rem;
+}
+
+.confirmacion p {
+  max-width: 52ch;
+  color: var(--gris);
+}
+
+.contacto-info {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  justify-items: start;
+}
+
+.datos-contacto {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.datos-contacto li {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.datos-contacto i {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--rojo);
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+}
+
+.datos-contacto strong {
+  display: block;
+}
+
+.datos-contacto span,
+.datos-contacto a {
+  color: var(--gris);
+}
+
+/* Mapa de Google con filtro para que combine con el modo oscuro */
+.mapa {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--carbon);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+.mapa iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(1) invert(0.92) contrast(0.9);
+}
+
+@media (min-width: 640px) {
+  .campos-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .contacto-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  /* Alinea "Dónde estamos" con el comienzo del formulario */
+  .contacto-info {
+    padding-top: 0.5rem;
+  }
+}
+
+
+/* ── 13. PANEL DE RECEPCIÓN (tu proyecto original) ────────── */
+.recepcion {
+  border-top: 2px dashed var(--borde);
+}
+
+.titulo-seccion--chico {
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.recepcion-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--negro);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+.panel h3 {
+  font-size: 1.125rem;
+}
+
+.form-miembro {
+  display: grid;
+  gap: 1rem;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.7rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--borde);
+}
+
+.tabla th {
+  color: var(--gris);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabla tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Clases que ya usaba tu función crearFila() */
+.num {
+  width: 3.5rem;
+  color: var(--gris);
+}
+
+.vacio {
+  padding: 1.5rem 0.6rem;
+  color: var(--gris);
+}
+
+.plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.plan::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--disco, var(--gris));
+  border-radius: 50%;
+}
+
+.plan-mensual    { --disco: #66bb6a; }
+.plan-trimestral { --disco: #64b5f6; }
+.plan-anual      { --disco: var(--rojo); }
+
+/* Texto chico debajo de un dato (email, comentario) en la tabla de solicitudes */
+.nota-celda {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--gris);
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 960px) {
+  .recepcion-grid {
+    grid-template-columns: 2fr 3fr;
+    align-items: start;
+  }
+}
+
+
+/* ── 14. FOOTER Y BOTÓN DE WHATSAPP ───────────────────────── */
+.footer {
+  padding-block: 4rem 6rem;   /* el espacio de abajo deja lugar al botón de WhatsApp */
+  background: var(--negro);
+  border-top: 1px solid var(--borde);
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.footer-marca p {
+  max-width: 34ch;
+  margin-top: 1rem;
+  color: var(--gris);
+}
+
+.footer-titulo {
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.footer-col ul {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.footer-col a {
+  color: var(--gris);
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: var(--blanco);
+  text-decoration: underline;
+}
+
+.footer-col p,
+.footer address {
+  color: var(--gris);
+  font-style: normal;
+}
+
+.redes {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.redes a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--blanco);
+  font-size: 1.1rem;
+  text-decoration: none;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.redes a:hover {
+  color: var(--rojo);
+  border-color: var(--rojo);
+}
+
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  color: var(--gris-oscuro);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--borde);
+}
+
+.footer-base a {
+  color: var(--gris);
+}
+
+@media (min-width: 760px) {
+  .footer-grid {
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  }
+}
+
+.whatsapp {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  background: var(--verde-whatsapp);
+  color: #fff;
+  font-size: 2rem;
+  text-decoration: none;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  transition: transform 0.2s ease;
+}
+
+.whatsapp:hover {
+  transform: scale(1.07);
+}
+
+
+/* ── 15. MENOS MOVIMIENTO ─────────────────────────────────── */
+/* Si la persona pidió en su sistema "reducir movimiento", se apagan animaciones */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
